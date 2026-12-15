@@ -28,31 +28,6 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 
 /* ---------- Wallpaper: deep night blue with slow light, our own ---------- */
 .wall { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(120% 90% at 50% 110%, #16123a 0%, transparent 60%), linear-gradient(165deg, #0d1733 0%, #0a1022 50%, #0b0f20 100%); }
-/* Orbs (Chong, 2026-12-16: "orb na animation background ... mas malupit"): indigo, violet, a touch of cyan.
-   Glowing spheres: a bright core that fades out (radial gradients, no blur filter). They travel
-   15-25% of the screen on 12-20 s loops, transform only. script.js adds a small pointer parallax on
-   .orbs and pauses the drift while the tab is hidden. Reduced motion: static. */
-.orbs { position: absolute; inset: 0; transition: transform 1.2s var(--ease); will-change: transform; }
-.orb { position: absolute; border-radius: 50%; will-change: transform; }
-.o1 { width: 36vmax; height: 36vmax; left: -4vmax; top: -2vh;
-  background: radial-gradient(circle at 42% 40%, rgba(165, 180, 252, .9) 0%, rgba(99, 102, 241, .78) 20%, rgba(79, 70, 229, .4) 42%, rgba(67, 56, 202, .12) 58%, rgba(67, 56, 202, 0) 70%);
-  animation: drift1 16s ease-in-out infinite alternate; }
-.o2 { width: 32vmax; height: 32vmax; right: -2vmax; top: 34vh;
-  background: radial-gradient(circle at 42% 40%, rgba(216, 180, 254, .88) 0%, rgba(139, 92, 246, .78) 20%, rgba(124, 58, 237, .4) 42%, rgba(109, 40, 217, .12) 58%, rgba(109, 40, 217, 0) 70%);
-  animation: drift2 19s ease-in-out infinite alternate; }
-.o3 { width: 28vmax; height: 28vmax; left: 34vw; bottom: -6vh;
-  background: radial-gradient(circle at 42% 40%, rgba(165, 243, 252, .6) 0%, rgba(34, 211, 238, .45) 20%, rgba(8, 145, 178, .3) 42%, rgba(14, 116, 144, .08) 58%, rgba(14, 116, 144, 0) 70%);
-  animation: drift3 14s ease-in-out infinite alternate; }
-.o4 { width: 22vmax; height: 22vmax; left: 52vw; top: 2vh; display: none;
-  background: radial-gradient(circle at 42% 40%, rgba(196, 181, 253, .85) 0%, rgba(124, 58, 237, .7) 22%, rgba(91, 33, 182, .3) 44%, rgba(91, 33, 182, 0) 68%);
-  animation: drift4 12s ease-in-out infinite alternate; }
-@keyframes drift1 { 50% { transform: translate(24vw, 26vh) scale(1.12); } 100% { transform: translate(10vw, 46vh) scale(.92); } }
-@keyframes drift2 { 50% { transform: translate(-25vw, -22vh) scale(1.1); } 100% { transform: translate(-12vw, 20vh) scale(.94); } }
-@keyframes drift3 { 50% { transform: translate(22vw, -30vh) scale(1.15); } 100% { transform: translate(-18vw, -14vh) scale(.95); } }
-@keyframes drift4 { 50% { transform: translate(-28vw, 34vh) scale(1.18); } 100% { transform: translate(12vw, 50vh) scale(.9); } }
-@media (min-width: 900px) { .o4 { display: block; } }
-@media (max-width: 899px) { .orb { opacity: .46; } }
-.wall.paused .orb { animation-play-state: paused; }
 .grain { position: absolute; inset: 0; opacity: .06; background-size: 180px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
 /* ---------- Menu bar ---------- */
@@ -73,15 +48,27 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .glass h2 { font-size: 1.3rem; font-weight: 650; }
 /* Laptop: frosted cards, so the orbs glow softly through them. Phones keep see-through color (lighter). */
 @media (min-width: 900px) and (hover: hover) {
-  .glass { -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); }
+  .glass { background: var(--glass), rgba(10, 14, 34, .7); -webkit-backdrop-filter: blur(5px) saturate(140%); backdrop-filter: blur(5px) saturate(140%); }
 }
 
-/* Profile */
-.me { display: flex; align-items: center; gap: 16px; margin-bottom: 1rem; }
-.avatar { flex: none; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 20px; font-size: 1.55rem; font-weight: 700; letter-spacing: -.01em; }
+/* Hero: the HUD orb in open space (Chong, 2026-12-16: "parang kay Jarvis"; HQ layout B).
+   orb.js draws on .hud and centers the orb on .hero-orb. Phone: orb on top, name under it.
+   Laptop: name and buttons on the left, orb on the right, never over the bright core.
+   Until orb.js runs (or if canvas fails), a static CSS glow stands in. */
+.hero { position: relative; isolation: isolate; display: grid; }
+.hud { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.hero-orb { position: relative; height: 300px; }
+.hero-orb::before { content: ""; position: absolute; left: 50%; top: 50%; width: 260px; height: 260px; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle, rgba(165, 243, 252, .4) 0%, rgba(34, 211, 238, .18) 26%, rgba(14, 116, 144, .07) 50%, rgba(14, 116, 144, 0) 70%); }
+.hud-on .hero-orb::before { display: none; }
+.hud-tag { position: absolute; font: 500 .6875rem/1 ui-monospace, "Cascadia Mono", Consolas, "SF Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: #a5f3fc; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hud-tag::before { content: ""; display: inline-block; width: 18px; height: 1px; margin-right: 8px; vertical-align: middle; background: currentColor; opacity: .6; }
+.hud-tag-a { left: 2px; top: 4px; }
+.hud-tag-b { right: 2px; bottom: 4px; }
+.hero-text { padding: 2px 4px 4px; }
 h1 { font-size: clamp(2.05rem, 7.5vw, 2.6rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.02; margin: 0 0 .3rem; }
 .role { margin: 0; font-size: 1.06rem; font-weight: 550; color: #c9d8ff; line-height: 1.35; }
-.lead { color: var(--mut); font-size: 1.0625rem; margin-bottom: 1.25rem; }
+.lead { color: var(--mut); font-size: 1.0625rem; margin: .9rem 0 1.25rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* Buttons */
@@ -261,7 +248,7 @@ dialog.win::backdrop { background: rgba(4, 7, 18, .5); }
 
 /* Phone order of the home screen */
 @media (max-width: 899px) {
-  .profile { order: 1; } .apps { order: 2; } .what { order: 3; } .work { order: 4; } .about { order: 5; } .now { order: 6; } .foot { order: 7; }
+  .hero { order: 1; } .apps { order: 2; } .what { order: 3; } .work { order: 4; } .about { order: 5; } .now { order: 6; } .foot { order: 7; }
   #work { scroll-margin-top: 66px; }
 }
 
@@ -280,8 +267,15 @@ dialog.win::backdrop { background: rgba(4, 7, 18, .5); }
   .bar-nav { display: flex; }
   .bar-place { display: inline; }
   .apps { display: none; }
-  .desk { overflow-y: auto; padding: 18px 28px 8px; width: 100%; max-width: 1400px; margin: 0 auto; display: grid; gap: 18px; grid-template-columns: 1fr 1fr; grid-template-areas: "profile what" "about now" "work work" "foot foot"; align-content: start; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent; }
-  .profile { grid-area: profile; } .what { grid-area: what; } .now { grid-area: now; } .about { grid-area: about; } .work { grid-area: work; } .foot { grid-area: foot; }
+  .desk { overflow-y: auto; padding: 18px 28px 8px; width: 100%; max-width: 1400px; margin: 0 auto; display: grid; gap: 18px; grid-template-columns: 1fr 1fr; grid-template-areas: "hero hero" "what about" "what now" "work work" "foot foot"; align-content: start; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent; }
+  .hero { grid-area: hero; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; min-height: clamp(420px, 60vh, 620px); }
+  .hero-orb { height: 100%; }
+  .hero-orb::before { width: 400px; height: 400px; }
+  .hero-text { order: -1; max-width: 540px; padding: 0 0 0 8px; }
+  .hero h1 { font-size: clamp(2.8rem, 4.4vw, 3.9rem); }
+  .hero .role { font-size: 1.2rem; }
+  .hero .lead { font-size: 1.125rem; }
+  .what { grid-area: what; } .now { grid-area: now; } .about { grid-area: about; } .work { grid-area: work; } .foot { grid-area: foot; }
   .glass { padding: 24px; }
   .work-grid { grid-template-columns: 1.1fr 1fr; align-items: start; }
   .dock { position: static; transform: none; justify-self: center; margin: 4px 0 14px; padding: 8px 10px; background: rgba(20, 26, 50, .55); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); }
@@ -313,7 +307,7 @@ dialog.win::backdrop { background: rgba(4, 7, 18, .5); }
 
 /* Wide laptop: everything on one screen */
 @media (min-width: 1100px) {
-  .desk { grid-template-columns: 1.12fr 1fr 1.22fr; grid-template-rows: auto auto auto; grid-template-areas: "profile what work" "about now work" "foot foot foot"; }
+  .desk { grid-template-columns: 1.12fr 1fr 1.22fr; grid-template-rows: auto auto auto; grid-template-areas: "hero hero hero" "what about work" "what now work" "foot foot foot"; }
   .work { display: flex; flex-direction: column; }
   .work-head p { margin-bottom: .8rem; }
   .work-grid { grid-template-columns: 1fr; gap: 10px; }

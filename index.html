@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0a1022">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="img/r1-home.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,7 +31,7 @@
 </svg>
 
 <!-- Wallpaper: our own, made with CSS -->
-<div class="wall" aria-hidden="true"><div class="orbs"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="orb o4"></i></div><i class="grain"></i></div>
+<div class="wall" aria-hidden="true"><i class="grain"></i></div>
 
 <header class="bar">
   <a class="bar-me" href="#main"><span class="bar-mark" aria-hidden="true">IR</span><span>Israel Ramos</span></a>
@@ -46,18 +46,20 @@
 
 <main id="main" class="desk" tabindex="-1">
 
-  <section class="glass profile" aria-labelledby="name">
-    <div class="me">
-      <span class="avatar" aria-hidden="true">IR</span>
-      <div>
-        <h1 id="name">Israel Ramos</h1>
-        <p class="role">Web Developer &amp; E&#8209;commerce Specialist</p>
-      </div>
+  <section class="hero" aria-labelledby="name">
+    <canvas class="hud" aria-hidden="true"></canvas>
+    <div class="hero-orb" aria-hidden="true">
+      <span class="hud-tag hud-tag-a">System online · PH</span>
+      <span class="hud-tag hud-tag-b">UTC+8 <time class="clock" data-clock="long"></time></span>
     </div>
-    <p class="lead">I build clear, fast websites for small businesses, and I help online stores run day to day: product listings, orders and customer support.</p>
-    <div class="actions">
-      <button class="btn" type="button" data-open="win-contact">Contact me</button>
-      <a class="btn btn-ghost" href="#work">See my work</a>
+    <div class="hero-text">
+      <h1 id="name">Israel Ramos</h1>
+      <p class="role">Web Developer &amp; E&#8209;commerce Specialist</p>
+      <p class="lead">I build clear, fast websites for small businesses, and I help online stores run day to day: product listings, orders and customer support.</p>
+      <div class="actions">
+        <button class="btn" type="button" data-open="win-contact">Contact me</button>
+        <a class="btn btn-ghost" href="#work">See my work</a>
+      </div>
     </div>
   </section>
 
@@ -316,6 +318,7 @@
   </div>
 </dialog>
 
-<script src="script.js?v=5"></script>
+<script src="orb.js?v=3"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
