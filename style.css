@@ -206,7 +206,11 @@ dialog.win::backdrop { background: rgba(4, 7, 18, .5); }
 .win ul, .win ol { padding-left: 1.2rem; }
 .win li { margin-bottom: .45rem; }
 .chips { list-style: none; padding: 0 !important; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.chips li { margin: 0; padding: .4rem .9rem; border-radius: 999px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); font-size: 1rem; color: var(--tx); }
+.chips li { margin: 0; padding: .4rem .9rem; border-radius: 999px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); font-size: 1rem; color: var(--tx); display: inline-flex; align-items: center; gap: .45rem; }
+/* Tool logos: Simple Icons (CC0) inline, or a line icon where no brand logo exists. */
+.chips .chip-ic { width: 17px; height: 17px; flex: none; stroke: none; }
+.chips .chip-ic + .chip-ic { margin-left: -.2rem; }
+.chips .chip-line { fill: none; stroke: currentColor; stroke-width: 1.8; }
 .jobs { list-style: none; padding: 0 !important; margin: 0; }
 .job { display: grid; gap: .3rem; padding: 1.4rem 0; border-bottom: 1px solid rgba(255, 255, 255, .1); }
 .job:first-child { padding-top: .4rem; }
