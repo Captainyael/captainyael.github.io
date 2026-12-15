@@ -1,63 +1,102 @@
-// Israel Ramos portfolio: phone menu, active nav, hero build-in, case study dialogs. No libraries.
+// Israel Ramos portfolio, glass desktop: clock, load moment, card light, windows. No libraries.
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.documentElement.classList.add('js');
+  const wide = matchMedia('(min-width: 900px)');
+  root.classList.add('js');
 
-  /* Phone menu */
-  const menu = $('#menu'), nav = $('#nav');
-  const setMenu = (open) => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); menu.textContent = open ? 'Close' : 'Menu'; };
-  menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-  $$('a', nav).forEach((a) => a.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); } });
-  document.addEventListener('click', (e) => { if (nav.classList.contains('open') && !e.target.closest('.top')) setMenu(false); });
+  /* Clock: Philippine time, so visitors abroad see Israel's hours */
+  const tz = 'Asia/Manila';
+  const fShort = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', hour: 'numeric', minute: '2-digit' });
+  const fTime = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' });
+  const fDate = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'long', month: 'long', day: 'numeric' });
+  const tick = () => {
+    const now = new Date();
+    $$('[data-clock]').forEach((t) => {
+      t.textContent = t.dataset.clock === 'long' ? fTime.format(now) : fShort.format(now).replace(',', '');
+      t.dateTime = now.toISOString();
+    });
+    const d = $('[data-date]');
+    if (d) d.textContent = fDate.format(now) + ', Philippine time';
+  };
+  tick();
+  setInterval(tick, 15000);
 
-  /* Header line after scrolling, and the nav link for the section on screen */
-  const top = $('.top');
-  const onScroll = () => top.classList.toggle('scrolled', scrollY > 8);
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-  if ('IntersectionObserver' in window) {
-    const links = new Map($$('a', nav).map((a) => [a.getAttribute('href').slice(1), a]));
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        links.forEach((a) => { a.classList.remove('on'); a.removeAttribute('aria-current'); });
-        const a = links.get(en.target.id);
-        if (a) { a.classList.add('on'); a.setAttribute('aria-current', 'true'); }
+  /* One load moment: cards settle in, in reading order */
+  $$('.desk > *').forEach((el, i) => el.style.setProperty('--d', (i * 0.06) + 's'));
+  $$('.apps .app').forEach((el, i) => el.style.setProperty('--d', (0.1 + i * 0.05) + 's'));
+  if (calm) root.classList.add('ready');
+  else requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ready')));
+
+  /* Soft light that follows the pointer on glass cards */
+  if (matchMedia('(hover: hover)').matches && !calm) {
+    let raf = 0, ev = null;
+    document.addEventListener('pointermove', (e) => {
+      ev = e;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const card = ev.target.closest && ev.target.closest('.glass');
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (ev.clientY - r.top) + 'px');
       });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    links.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    }, { passive: true });
   }
 
-  /* Hero: the code lines appear, then the product card builds. One moment, on load. */
-  const build = $('.build');
-  if (build) {
-    if (calm) build.classList.add('go');
-    else {
-      $$('.code p', build).forEach((p, i) => { p.style.transitionDelay = (i * 0.12) + 's'; });
-      $$('.shop > *', build).forEach((el, i) => { el.style.transitionDelay = (0.95 + i * 0.12) + 's'; });
-      requestAnimationFrame(() => requestAnimationFrame(() => build.classList.add('go')));
-    }
-  }
-
-  /* Case study dialogs */
-  let opener = null;
-  $$('[data-open]').forEach((b) => b.addEventListener('click', () => {
-    const d = document.getElementById(b.dataset.open);
-    if (!d || d.open) return;
-    opener = b;
-    d.showModal();
-    d.scrollTop = 0;
-    document.body.style.overflow = 'hidden';
-    $('.close', d).focus();
+  /* "See my work": on a laptop the Work card is already on screen, so light it up instead of scrolling */
+  $$('a[href="#work"]').forEach((a) => a.addEventListener('click', (e) => {
+    if (!wide.matches) return;
+    e.preventDefault();
+    const w = $('#work');
+    w.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' });
+    w.classList.remove('flash'); void w.offsetWidth; w.classList.add('flash');
+    $('.irida-links .btn', w).focus({ preventScroll: true });
   }));
-  $$('dialog.case').forEach((d) => {
-    d.addEventListener('close', () => { document.body.style.overflow = ''; if (opener) opener.focus(); });
-    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });   // click on the dark backdrop
+
+  /* Windows: open from where you clicked, close with a short fade */
+  let opener = null;
+  const docks = $$('.dk');
+  const markDock = (id, on) => docks.forEach((b) => b.classList.toggle('on', on && b.dataset.open === id));
+  const open = (d, from) => {
+    if (!d || d.open) return;
+    opener = from;
+    d.classList.remove('closing');
+    d.showModal();
+    if (wide.matches && from) {
+      const a = from.getBoundingClientRect(), r = d.getBoundingClientRect();
+      d.style.transformOrigin = `${a.left + a.width / 2 - r.left}px ${a.top + a.height / 2 - r.top}px`;
+    } else d.style.transformOrigin = '';
+    const body = $('.win-body', d); if (body) body.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    markDock(d.id, true);
+    $('.close', d).focus();
+  };
+  const shut = (d) => {
+    if (!d.open || d.classList.contains('closing')) return;
+    if (calm) { d.close(); return; }
+    d.classList.add('closing');
+    let done = false;
+    const end = () => { if (done) return; done = true; d.classList.remove('closing'); d.close(); };
+    d.addEventListener('animationend', end, { once: true });
+    setTimeout(end, 320);
+  };
+  $$('[data-open]').forEach((b) => b.addEventListener('click', () => open(document.getElementById(b.dataset.open), b)));
+  $$('dialog.win').forEach((d) => {
+    d.addEventListener('cancel', (e) => { e.preventDefault(); shut(d); });            // Escape
+    d.addEventListener('click', (e) => { if (e.target === d) shut(d); });              // click outside the window
+    d.addEventListener('close', () => {
+      document.body.style.overflow = '';
+      markDock(d.id, false);
+      const shown = (x) => x && x.tabIndex !== -1 && x.getClientRects().length > 0;
+      const back = shown(opener) ? opener : $$(`[data-open="${d.id}"]`).find(shown);
+      if (back) back.focus({ preventScroll: !wide.matches ? false : true });
+    });
   });
-  $$('[data-close]').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
+  $$('[data-close]').forEach((b) => b.addEventListener('click', () => shut(b.closest('dialog'))));
 
   /* Sample project controls */
   const press = (btn) => $$('button', btn.parentElement).forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));

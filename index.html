@@ -2,151 +2,159 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Israel Ramos | Web Developer &amp; E-commerce Specialist</title>
 <meta name="description" content="Israel Ramos builds websites for small businesses and helps online stores run day to day: product listings, orders and customer support.">
-<meta name="theme-color" content="#f3f4f6">
+<meta name="theme-color" content="#0a1022">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="img/irida-home.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top" id="top">
-  <a class="mark" href="#main" aria-label="Israel Ramos, back to top"><span aria-hidden="true">IR</span></a>
-  <nav class="nav" id="nav" aria-label="Main">
-    <a href="#about">About</a>
+<!-- Icons, drawn for this site -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6"/></symbol>
+  <symbol id="i-case" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17"/></symbol>
+  <symbol id="i-glasses" viewBox="0 0 24 24"><circle cx="7" cy="14" r="3.6"/><circle cx="17" cy="14" r="3.6"/><path d="M10.6 13.4c.9-.7 1.9-.7 2.8 0M3.4 13 5 7.5M20.6 13 19 7.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5Z"/><path d="M8.5 11.3h.01M12 11.3h.01M15.5 11.3h.01" stroke-width="2.4"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 3.5H19a1.5 1.5 0 0 1 1.5 1.5v6.4a1.5 1.5 0 0 1-.44 1.06l-7.7 7.7a1.5 1.5 0 0 1-2.12 0l-5.4-5.4a1.5 1.5 0 0 1 0-2.12l7.7-7.7a1.5 1.5 0 0 1 1.06-.44Z"/><circle cx="16" cy="8" r="1.4"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3.2 20 7.4v9.2L12 20.8 4 16.6V7.4Z"/><path d="M4 7.4 12 11.6l8-4.2M12 11.6v9.2M8 5.3l8 4.2"/></symbol>
+  <symbol id="i-reply" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 16 0v4.5a1.5 1.5 0 0 1-1.5 1.5H17v-5h3M4 13h3v5H5.5A1.5 1.5 0 0 1 4 16.5Z"/><path d="M17 18c0 1.7-1.8 2.5-4.5 2.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
+  <symbol id="i-site" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9h17M7 6.8h.01M9.5 6.8h.01M7.5 13h6M7.5 16h9"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="10.5" rx="3"/><path d="M12 8V5M10 4.5h4M9.3 13h.01M14.7 13h.01M2.8 12.5v2.5M21.2 12.5v2.5" stroke-width="1.9"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3.5 4.5h2.2l2.1 10.2a1.5 1.5 0 0 0 1.47 1.2h7.9a1.5 1.5 0 0 0 1.46-1.15L20.5 8H6.6"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5l-8 8M17 14v4a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 5 18V9a1.5 1.5 0 0 1 1.5-1.5H10"/></symbol>
+</svg>
+
+<!-- Wallpaper: our own, made with CSS -->
+<div class="wall" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="grain"></i></div>
+
+<header class="bar">
+  <a class="bar-me" href="#main"><span class="bar-mark" aria-hidden="true">IR</span><span>Israel Ramos</span></a>
+  <nav class="bar-nav" aria-label="Main">
+    <button type="button" data-open="win-about">About</button>
     <a href="#work">Work</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
+    <button type="button" data-open="win-experience">Experience</button>
+    <button type="button" data-open="win-contact">Contact</button>
   </nav>
-  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <p class="bar-right"><span class="bar-place">Philippines</span> <time class="clock" data-clock="short"></time></p>
 </header>
 
-<main id="main" tabindex="-1">
+<main id="main" class="desk" tabindex="-1">
 
-  <section class="hero" aria-labelledby="name">
-    <div class="hero-text">
-      <h1 id="name">Israel Ramos</h1>
-      <p class="role">Web Developer &amp; E-commerce Specialist</p>
-      <p class="lead">I build clear, fast websites for small businesses, and I help online stores run day to day: product listings, orders and customer support.</p>
-      <div class="actions">
-        <a class="btn" href="#work">See my work</a>
-        <a class="btn btn-line" href="#contact">Contact me</a>
+  <section class="glass profile" aria-labelledby="name">
+    <div class="me">
+      <span class="avatar" aria-hidden="true">IR</span>
+      <div>
+        <h1 id="name">Israel Ramos</h1>
+        <p class="role">Web Developer &amp; E&#8209;commerce Specialist</p>
       </div>
-      <p class="where">Based in the Philippines. Open to work with businesses here and abroad.</p>
     </div>
+    <p class="lead">I build clear, fast websites for small businesses, and I help online stores run day to day: product listings, orders and customer support.</p>
+    <div class="actions">
+      <button class="btn" type="button" data-open="win-contact">Contact me</button>
+      <a class="btn btn-ghost" href="#work">See my work</a>
+    </div>
+  </section>
 
-    <figure class="build" aria-hidden="true">
-      <div class="build-bar"><i></i><i></i><i></i><span>your-store / product</span></div>
-      <div class="build-body">
-        <div class="code">
-          <p><b>&lt;h1&gt;</b>Folding Desk Lamp<b>&lt;/h1&gt;</b></p>
-          <p><b>&lt;p</b> class="price"<b>&gt;</b>₱1,250<b>&lt;/p&gt;</b></p>
-          <p><b>&lt;ul&gt;</b></p>
-          <p class="in"><b>&lt;li&gt;</b>3 brightness levels<b>&lt;/li&gt;</b></p>
-          <p class="in"><b>&lt;li&gt;</b>Folds flat<b>&lt;/li&gt;</b></p>
-          <p><b>&lt;/ul&gt;</b></p>
-          <p><b>&lt;button&gt;</b>Add to cart<b>&lt;/button&gt;</b></p>
+  <nav class="apps" aria-label="Apps">
+    <button class="app" type="button" data-open="win-about"><span class="tile t-about"><svg><use href="#i-user"/></svg></span><span class="app-name">About</span></button>
+    <a class="app" href="#work"><span class="tile t-work"><svg><use href="#i-grid"/></svg></span><span class="app-name">Work</span></a>
+    <button class="app" type="button" data-open="win-experience"><span class="tile t-exp"><svg><use href="#i-case"/></svg></span><span class="app-name">Career</span></button>
+    <button class="app" type="button" data-open="win-contact"><span class="tile t-mail"><svg><use href="#i-mail"/></svg></span><span class="app-name">Contact</span></button>
+  </nav>
+
+  <section class="glass what" aria-labelledby="what-title">
+    <h2 id="what-title">What I do</h2>
+    <ul class="do">
+      <li><span class="do-ico" aria-hidden="true"><svg><use href="#i-site"/></svg></span><div><h3>Websites for small businesses</h3><p>Clear, fast pages, phone first, with a privacy notice on every form.</p></div></li>
+      <li><span class="do-ico" aria-hidden="true"><svg><use href="#i-bot"/></svg></span><div><h3>Messenger chatbots</h3><p>Tap-to-reply answers to common questions, built in ManyChat.</p></div></li>
+      <li><span class="do-ico" aria-hidden="true"><svg><use href="#i-cart"/></svg></span><div><h3>Online store support</h3><p>Shopify listings, orders with vendors, and customer replies.</p></div></li>
+    </ul>
+  </section>
+
+  <section class="glass now" aria-labelledby="now-title">
+    <h2 id="now-title" class="now-place">Philippines</h2>
+    <p class="now-time"><time class="clock" data-clock="long"></time></p>
+    <p class="now-date" data-date></p>
+    <p class="now-note"><i class="dot-live" aria-hidden="true"></i>Open to work with businesses here and abroad.</p>
+  </section>
+
+  <section class="glass about" aria-labelledby="about-title">
+    <h2 id="about-title">About me</h2>
+    <p>I work in e-commerce operations for a US-based online store. Day to day I update the Shopify store and its listings, handle orders with vendors, and help answer customers.</p>
+    <button class="link-btn" type="button" data-open="win-about">Read more about me</button>
+  </section>
+
+  <section class="glass work" id="work" aria-labelledby="work-title">
+    <div class="work-head">
+      <h2 id="work-title">Work</h2>
+      <p>Every project here is a concept, demo or sample, and each one is labelled that way.</p>
+    </div>
+    <div class="work-grid">
+      <article class="irida">
+        <button class="irida-pic" type="button" data-open="case-irida" tabindex="-1" aria-hidden="true">
+          <img src="img/irida-home.webp" alt="" width="1280" height="800" decoding="async" fetchpriority="high">
+        </button>
+        <div class="irida-text">
+          <p class="badge">Concept / sample site</p>
+          <h3>Irida Optical</h3>
+          <div class="irida-links">
+            <button class="btn btn-small" type="button" data-open="case-irida">Case study</button>
+            <a class="btn btn-small btn-ghost" href="https://captainyael.github.io/irida-optical-demo/" target="_blank" rel="noopener">Live demo<svg class="ext" aria-hidden="true"><use href="#i-out"/></svg><span class="sr"> (opens in a new tab)</span></a>
+          </div>
         </div>
-        <div class="shop">
-          <svg class="lamp" viewBox="0 0 200 200"><ellipse cx="98" cy="178" rx="52" ry="9" fill="#1b2230"/><path d="M98 174 62 106l58-58" fill="none" stroke="#2d3646" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="62" cy="106" r="8" fill="#1b2230"/><path d="m106 40 22-16 42 50-60 8z" fill="#1b2230"/><path d="m112 82 56-8 12 66H92z" fill="#ffd27a" opacity=".5"/></svg>
-          <p class="shop-title">Folding Desk Lamp</p>
-          <p class="shop-price">₱1,250</p>
-          <ul><li>3 brightness levels</li><li>Folds flat</li></ul>
-          <span class="shop-btn">Add to cart</span>
-        </div>
-      </div>
-      <figcaption>Code on one side, the store on the other.</figcaption>
-    </figure>
-  </section>
-
-  <section class="sec" id="about" aria-labelledby="about-title">
-    <h2 id="about-title">About</h2>
-    <div class="about">
-      <div class="prose">
-        <p>I work in e-commerce operations for a US-based online store. Day to day I update the Shopify store and its listings, handle orders with vendors, and help answer customers.</p>
-        <p>On the side I build websites and Messenger chatbots for small businesses. I build with AI coding tools, and I test every page on a phone and a laptop before anyone sees it.</p>
-      </div>
-      <div class="tools">
-        <h3>Tools I work with</h3>
-        <ul>
-          <li>Shopify</li>
-          <li>HTML &amp; CSS</li>
-          <li>JavaScript</li>
-          <li>ManyChat</li>
-          <li>Google Sheets</li>
-          <li>Google Ads</li>
-          <li>Facebook Ads</li>
-          <li>AI tools for code and video</li>
-        </ul>
-      </div>
+      </article>
+      <ul class="proj">
+        <li><button type="button" data-open="case-bot"><span class="tile sm t-bot" aria-hidden="true"><svg><use href="#i-chat"/></svg></span><span class="proj-t">Messenger chatbot<span class="badge">Demo</span></span></button></li>
+        <li><button type="button" data-open="case-listing"><span class="tile sm t-tag" aria-hidden="true"><svg><use href="#i-tag"/></svg></span><span class="proj-t">Product listing makeover<span class="badge">Sample project</span></span></button></li>
+        <li><button type="button" data-open="case-orders"><span class="tile sm t-box" aria-hidden="true"><svg><use href="#i-box"/></svg></span><span class="proj-t">Purchase order tracker<span class="badge">Sample project</span></span></button></li>
+        <li><button type="button" data-open="case-support"><span class="tile sm t-reply" aria-hidden="true"><svg><use href="#i-reply"/></svg></span><span class="proj-t">Support reply flow<span class="badge">Sample project</span></span></button></li>
+      </ul>
     </div>
   </section>
 
-  <section class="sec" id="work" aria-labelledby="work-title">
-    <h2 id="work-title">Work</h2>
-    <p class="sec-note">Every project here is a concept, demo or sample, and each one is labelled that way.</p>
+  <footer class="foot">
+    <p>© 2026 Israel Ramos. Built with HTML, CSS and JavaScript.</p>
+  </footer>
+</main>
 
-    <article class="feature">
-      <button class="feature-pic" type="button" data-open="case-irida" tabindex="-1" aria-hidden="true">
-        <img src="img/irida-gallery.webp" alt="Laptop view of the Irida Optical concept site: a frame gallery with filter buttons and photos of glasses" width="1280" height="800" loading="lazy" decoding="async">
-      </button>
-      <div class="feature-text">
-        <p class="badge">Concept / sample site</p>
-        <h3>Irida Optical</h3>
-        <p>A free concept site for an optical shop with two branches. It has a booking request form with a privacy notice, a frame gallery with filters, and a Messenger chatbot preview. I made it as a sample to show the shop. It was not ordered by them.</p>
-        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Phone first</li></ul>
-        <button class="btn btn-small" type="button" data-open="case-irida">Open case study</button>
-      </div>
-    </article>
+<nav class="dock" aria-label="Dock">
+  <button class="dk desk-only" type="button" data-open="win-about"><span class="tile t-about"><svg aria-hidden="true"><use href="#i-user"/></svg></span><span class="dk-tip">About</span></button>
+  <button class="dk desk-only" type="button" data-open="win-experience"><span class="tile t-exp"><svg aria-hidden="true"><use href="#i-case"/></svg></span><span class="dk-tip">Experience</span></button>
+  <span class="dk-sep desk-only" aria-hidden="true"></span>
+  <button class="dk" type="button" data-open="case-irida"><span class="tile t-irida"><svg aria-hidden="true"><use href="#i-glasses"/></svg></span><span class="dk-tip">Irida Optical (concept)</span></button>
+  <button class="dk" type="button" data-open="case-bot"><span class="tile t-bot"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><span class="dk-tip">Chatbot (demo)</span></button>
+  <button class="dk" type="button" data-open="case-listing"><span class="tile t-tag"><svg aria-hidden="true"><use href="#i-tag"/></svg></span><span class="dk-tip">Listing makeover (sample)</span></button>
+  <button class="dk" type="button" data-open="case-orders"><span class="tile t-box"><svg aria-hidden="true"><use href="#i-box"/></svg></span><span class="dk-tip">Order tracker (sample)</span></button>
+  <button class="dk" type="button" data-open="case-support"><span class="tile t-reply"><svg aria-hidden="true"><use href="#i-reply"/></svg></span><span class="dk-tip">Support replies (sample)</span></button>
+  <span class="dk-sep desk-only" aria-hidden="true"></span>
+  <button class="dk desk-only" type="button" data-open="win-contact"><span class="tile t-mail"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span class="dk-tip">Contact</span></button>
+</nav>
 
-    <article class="feature flip">
-      <button class="feature-pic chat-pic" type="button" data-open="case-bot" tabindex="-1" aria-hidden="true">
-        <span class="mini-chat">
-          <span class="mc-top"><b>Demo page</b><small>Automated replies</small></span>
-          <span class="mc-msg bot">Hi! How can we help?</span>
-          <span class="mc-row"><span>Prices</span><span>Hours</span><span>Book</span></span>
-          <span class="mc-msg me">Book</span>
-          <span class="mc-msg bot">Which day works for you?</span>
-          <span class="mc-row"><span>Today</span><span>Tomorrow</span></span>
-        </span>
-      </button>
-      <div class="feature-text">
-        <p class="badge">Demo</p>
-        <h3>Messenger chatbot</h3>
-        <p>A chatbot on a demo Facebook page, built in ManyChat. It shows small businesses how Messenger can answer common questions with tap-to-reply buttons, at any hour.</p>
-        <ul class="tags"><li>ManyChat</li><li>Facebook Messenger</li></ul>
-        <button class="btn btn-small" type="button" data-open="case-bot">See the demo</button>
-      </div>
-    </article>
+<!-- ===== Windows ===== -->
+<dialog class="win" id="win-about" aria-labelledby="h-about">
+  <div class="win-bar"><button class="close" type="button" data-close><span class="c-phone" aria-hidden="true">‹ </span><span class="c-phone">Back</span><span class="c-desk">Close</span></button><p class="win-title" aria-hidden="true">About</p></div>
+  <div class="win-body">
+    <h2 id="h-about">About me</h2>
+    <p>I work in e-commerce operations for a US-based online store. Day to day I update the Shopify store and its listings, handle orders with vendors, and help answer customers.</p>
+    <p>On the side I build websites and Messenger chatbots for small businesses. I build with AI coding tools, and I test every page on a phone and a laptop before anyone sees it.</p>
+    <p>Based in the Philippines. Open to work with businesses here and abroad.</p>
+    <h3>Tools I work with</h3>
+    <ul class="chips">
+      <li>Shopify</li><li>HTML &amp; CSS</li><li>JavaScript</li><li>ManyChat</li><li>Google Sheets</li><li>Google Ads</li><li>Facebook Ads</li><li>AI tools for code and video</li>
+    </ul>
+  </div>
+</dialog>
 
-    <h3 class="sub">Sample e-commerce projects</h3>
-    <p class="sec-note">Practice pieces for a made-up desk lamp store, to show how I handle the work. Not client work.</p>
-    <div class="samples">
-      <button class="sample" type="button" data-open="case-listing">
-        <span class="sample-pic listing-pic" aria-hidden="true"><s>LAMP black NEW!!</s><b>Folding Desk Lamp, 3 Brightness Levels, Black</b></span>
-        <span class="badge">Sample project</span>
-        <span class="sample-title">Product listing makeover</span>
-        <span class="sample-text">A before and after: a clear title, a quick list of features, and a photo description.</span>
-      </button>
-      <button class="sample" type="button" data-open="case-orders">
-        <span class="sample-pic orders-pic" aria-hidden="true"><span><i class="dot late"></i>PO-103</span><span><i class="dot way"></i>PO-102</span><span><i class="dot done"></i>PO-101</span></span>
-        <span class="badge">Sample project</span>
-        <span class="sample-title">Purchase order tracker</span>
-        <span class="sample-text">Every order in one table, the late one flagged, and the follow-up email to the vendor.</span>
-      </button>
-      <button class="sample" type="button" data-open="case-support">
-        <span class="sample-pic support-pic" aria-hidden="true"><span class="q">Can I use a laptop USB port?</span><span class="a">Yes. For the brightest level, use a wall charger.</span></span>
-        <span class="badge">Sample project</span>
-        <span class="sample-title">Support reply flow</span>
-        <span class="sample-text">From a customer question, to a check with the team, to a clear answer.</span>
-      </button>
-    </div>
-  </section>
-
-  <section class="sec" id="experience" aria-labelledby="exp-title">
-    <h2 id="exp-title">Experience</h2>
+<dialog class="win" id="win-experience" aria-labelledby="h-exp">
+  <div class="win-bar"><button class="close" type="button" data-close><span class="c-phone" aria-hidden="true">‹ </span><span class="c-phone">Back</span><span class="c-desk">Close</span></button><p class="win-title" aria-hidden="true">Experience</p></div>
+  <div class="win-body">
+    <h2 id="h-exp">Experience</h2>
     <ol class="jobs">
       <li class="job">
         <p class="when">Now</p>
@@ -173,126 +181,138 @@
         </div>
       </li>
     </ol>
-  </section>
+  </div>
+</dialog>
 
-  <section class="contact" id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title">Let's work together.</h2>
+<dialog class="win win-narrow" id="win-contact" aria-labelledby="h-contact">
+  <div class="win-bar"><button class="close" type="button" data-close><span class="c-phone" aria-hidden="true">‹ </span><span class="c-phone">Back</span><span class="c-desk">Close</span></button><p class="win-title" aria-hidden="true">Contact</p></div>
+  <div class="win-body">
+    <h2 id="h-contact">Let's work together.</h2>
     <p>Need a website, a chatbot, or a hand with your online store? Send me a message.</p>
     <p class="placeholder" role="note">Contact details coming soon.</p>
-  </section>
-
-</main>
-
-<footer class="foot">
-  <p>© 2026 Israel Ramos. Built with HTML, CSS and JavaScript.</p>
-  <a href="#main">Back to top</a>
-</footer>
-
-<!-- ===== Case studies ===== -->
-<dialog class="case" id="case-irida" aria-labelledby="h-irida">
-  <div class="case-head"><p class="badge">Concept / sample site</p><button class="close" type="button" data-close>Close</button></div>
-  <h2 id="h-irida">Irida Optical</h2>
-  <p>A free concept site for an optical shop with branches in Mandaluyong and Marikina. I made it to show the owner what a site could do for them. The shop did not order it, and it is not their official site.</p>
-  <div class="shots">
-    <figure><img src="img/irida-home.webp" alt="Laptop view of the home page: tortoiseshell glasses over the word IRIDA and a Book now button" width="1280" height="800" loading="lazy" decoding="async"><figcaption>Home, laptop</figcaption></figure>
-    <figure class="tall"><img src="img/irida-phone.webp" alt="Phone view of the home page with the Book now button" width="390" height="844" loading="lazy" decoding="async"><figcaption>Home, phone</figcaption></figure>
-    <figure><img src="img/irida-gallery.webp" alt="Laptop view of the frame gallery with filter buttons and photos of glasses" width="1280" height="800" loading="lazy" decoding="async"><figcaption>Frame gallery, laptop</figcaption></figure>
-    <figure class="tall"><img src="img/irida-gallery-phone.webp" alt="Phone view of the frame gallery in two columns" width="390" height="844" loading="lazy" decoding="async"><figcaption>Frame gallery, phone</figcaption></figure>
   </div>
-  <h3>What I built</h3>
-  <ul>
-    <li>A booking request form that checks the name, mobile number, branch, date and time, with a consent box and a short privacy notice (Data Privacy Act of 2012).</li>
-    <li>A gallery of 12 frames with filter buttons and a large view you can page through with the keyboard.</li>
-    <li>A Messenger chatbot preview with buttons for prices, branches, booking and talking to staff.</li>
-    <li>"Book now" on every screen, including a bar that stays at the bottom on a phone.</li>
-  </ul>
-  <h3>Good to know</h3>
-  <ul>
-    <li>Only facts from the shop's public pages are used. Anything the shop still has to confirm is highlighted in yellow.</li>
-    <li>Frame photos are free stock photos, not the shop's own frames.</li>
-  </ul>
 </dialog>
 
-<dialog class="case" id="case-bot" aria-labelledby="h-bot">
-  <div class="case-head"><p class="badge">Demo</p><button class="close" type="button" data-close>Close</button></div>
-  <h2 id="h-bot">Messenger chatbot</h2>
-  <p>A chatbot on a demo Facebook page, built in ManyChat. Customers tap buttons instead of typing, so they get the right answer fast. The chat on the project card is an illustration.</p>
-  <figure class="bot-shot">
-    <img src="img/chatbot-demo.webp" alt="Messenger chat with the demo bot: a Taglish welcome message and three buttons, Presyo, Branches at oras and Mag-book ng eye exam" width="629" height="343" loading="lazy" decoding="async">
-    <figcaption>The real welcome message, in Taglish. The demo uses the Irida Optical concept shop and says "DEMO ni Chong" (Chong is my nickname).</figcaption>
-  </figure>
-  <h3>What the demo bot does</h3>
-  <ol class="steps">
-    <li>The welcome message has 3 buttons: Prices, Branches and hours, and Book an eye exam. A "Talk to staff" quick reply passes the chat to a person.</li>
-    <li>Booking asks for consent first ("I agree" or "Not now"). A yes leads to questions about name, mobile number, branch, and day and time. "Not now" tells the customer they won't be booked.</li>
-    <li>Typed questions get direct answers too. Words like "price" or "how much" bring up the prices, and words like "where", "branch" or "hours" bring up the branches and hours.</li>
-  </ol>
-  <p>The bot replies in Taglish, the mix of Tagalog and English many Filipino customers use, and it says it's a demo when the chat starts.</p>
-</dialog>
-
-<dialog class="case" id="case-listing" aria-labelledby="h-listing">
-  <div class="case-head"><p class="badge">Sample project</p><button class="close" type="button" data-close>Close</button></div>
-  <h2 id="h-listing">Product listing makeover</h2>
-  <p>A made-up desk lamp store. One product page, made easier to find and read.</p>
-  <div class="seg" role="group" aria-label="Show version">
-    <button type="button" data-ver="before" aria-pressed="false">Before</button><button type="button" data-ver="after" aria-pressed="true">After</button>
-  </div>
-  <div class="listing" data-v="after" aria-live="polite">
-    <div class="before">
-      <h4>LAMP black NEW!!</h4>
-      <p>good quality lamp for desk, can fold, have 3 light. usb. nice for study and work or gift buy now</p>
-      <dl><div><dt>Search title</dt><dd>lamp black NEW!!</dd></div><div><dt>Photo description</dt><dd>IMG_2041</dd></div></dl>
+<dialog class="win" id="case-irida" aria-labelledby="h-irida">
+  <div class="win-bar"><button class="close" type="button" data-close><span class="c-phone" aria-hidden="true">‹ </span><span class="c-phone">Back</span><span class="c-desk">Close</span></button><p class="win-title" aria-hidden="true">Irida Optical</p></div>
+  <div class="win-body">
+    <p class="badge">Concept / sample site</p>
+    <h2 id="h-irida">Irida Optical</h2>
+    <p>A free concept site for an optical shop with branches in Mandaluyong and Marikina. I made it to show the owner what a site could do for them. The shop did not order it, and it is not their official site.</p>
+    <p><a class="btn btn-small" href="https://captainyael.github.io/irida-optical-demo/" target="_blank" rel="noopener">Open the live demo<svg class="ext" aria-hidden="true"><use href="#i-out"/></svg><span class="sr"> (opens in a new tab)</span></a></p>
+    <div class="shots">
+      <figure><img src="img/irida-home.webp" alt="Laptop view of the home page: tortoiseshell glasses over the word IRIDA and a Book now button" width="1280" height="800" loading="lazy" decoding="async"><figcaption>Home, laptop</figcaption></figure>
+      <figure class="tall"><img src="img/irida-phone.webp" alt="Phone view of the home page with the Book now button" width="390" height="844" loading="lazy" decoding="async"><figcaption>Home, phone</figcaption></figure>
+      <figure><img src="img/irida-gallery.webp" alt="Laptop view of the frame gallery with filter buttons and photos of glasses" width="1280" height="800" loading="lazy" decoding="async"><figcaption>Frame gallery, laptop</figcaption></figure>
+      <figure class="tall"><img src="img/irida-gallery-phone.webp" alt="Phone view of the frame gallery in two columns" width="390" height="844" loading="lazy" decoding="async"><figcaption>Frame gallery, phone</figcaption></figure>
     </div>
-    <div class="after">
-      <h4>Folding Desk Lamp, 3 Brightness Levels, Black</h4>
-      <p>A desk lamp that folds flat when you're done.</p>
-      <ul><li>Three brightness levels</li><li>Powered by USB</li><li>Folds flat for small desks</li></ul>
-      <dl><div><dt>Search title</dt><dd>Black Folding Desk Lamp, USB, 3 Brightness Levels</dd></div><div><dt>Photo description</dt><dd>Black folding desk lamp, switched on</dd></div></dl>
+    <h3>What I built</h3>
+    <ul>
+      <li>A booking request form that checks the name, mobile number, branch, date and time, with a consent box and a short privacy notice (Data Privacy Act of 2012).</li>
+      <li>A gallery of 12 frames with filter buttons and a large view you can page through with the keyboard.</li>
+      <li>A Messenger chatbot preview with buttons for prices, branches, booking and talking to staff.</li>
+      <li>"Book now" on every screen, including a bar that stays at the bottom on a phone.</li>
+    </ul>
+    <h3>Good to know</h3>
+    <ul>
+      <li>Only facts from the shop's public pages are used. Anything the shop still has to confirm is highlighted in yellow.</li>
+      <li>Frame photos are free stock photos, not the shop's own frames.</li>
+    </ul>
+  </div>
+</dialog>
+
+<dialog class="win" id="case-bot" aria-labelledby="h-bot">
+  <div class="win-bar"><button class="close" type="button" data-close><span class="c-phone" aria-hidden="true">‹ </span><span class="c-phone">Back</span><span class="c-desk">Close</span></button><p class="win-title" aria-hidden="true">Messenger chatbot</p></div>
+  <div class="win-body">
+    <p class="badge">Demo</p>
+    <h2 id="h-bot">Messenger chatbot</h2>
+    <p>A chatbot on a demo Facebook page, built in ManyChat. Customers tap buttons instead of typing, so they get the right answer fast.</p>
+    <figure class="bot-shot">
+      <img src="img/chatbot-demo.webp" alt="Messenger chat with the demo bot: a Taglish welcome message and three buttons, Presyo, Branches at oras and Mag-book ng eye exam" width="629" height="343" loading="lazy" decoding="async">
+      <figcaption>The real welcome message, in Taglish. The demo uses the Irida Optical concept shop and says "DEMO ni Chong" (Chong is my nickname).</figcaption>
+    </figure>
+    <h3>What the demo bot does</h3>
+    <ol class="steps">
+      <li>The welcome message has 3 buttons: Prices, Branches and hours, and Book an eye exam. A "Talk to staff" quick reply passes the chat to a person.</li>
+      <li>Booking asks for consent first ("I agree" or "Not now"). A yes leads to questions about name, mobile number, branch, and day and time. "Not now" tells the customer they won't be booked.</li>
+      <li>Typed questions get direct answers too. Words like "price" or "how much" bring up the prices, and words like "where", "branch" or "hours" bring up the branches and hours.</li>
+    </ol>
+    <p>The bot replies in Taglish, the mix of Tagalog and English many Filipino customers use, and it says it's a demo when the chat starts.</p>
+  </div>
+</dialog>
+
+<dialog class="win" id="case-listing" aria-labelledby="h-listing">
+  <div class="win-bar"><button class="close" type="button" data-close><span class="c-phone" aria-hidden="true">‹ </span><span class="c-phone">Back</span><span class="c-desk">Close</span></button><p class="win-title" aria-hidden="true">Listing makeover</p></div>
+  <div class="win-body">
+    <p class="badge">Sample project</p>
+    <h2 id="h-listing">Product listing makeover</h2>
+    <p>A made-up desk lamp store, to show how I handle the work. Not client work. One product page, made easier to find and read: a clear title, a quick list of features, and a photo description.</p>
+    <div class="seg" role="group" aria-label="Show version">
+      <button type="button" data-ver="before" aria-pressed="false">Before</button><button type="button" data-ver="after" aria-pressed="true">After</button>
     </div>
+    <div class="listing" data-v="after" aria-live="polite">
+      <div class="before">
+        <h4>LAMP black NEW!!</h4>
+        <p>good quality lamp for desk, can fold, have 3 light. usb. nice for study and work or gift buy now</p>
+        <dl><div><dt>Search title</dt><dd>lamp black NEW!!</dd></div><div><dt>Photo description</dt><dd>IMG_2041</dd></div></dl>
+      </div>
+      <div class="after">
+        <h4>Folding Desk Lamp, 3 Brightness Levels, Black</h4>
+        <p>A desk lamp that folds flat when you're done.</p>
+        <ul><li>Three brightness levels</li><li>Powered by USB</li><li>Folds flat for small desks</li></ul>
+        <dl><div><dt>Search title</dt><dd>Black Folding Desk Lamp, USB, 3 Brightness Levels</dd></div><div><dt>Photo description</dt><dd>Black folding desk lamp, switched on</dd></div></dl>
+      </div>
+    </div>
+    <h3>What changed</h3>
+    <ul>
+      <li>The title says what the product is, in words shoppers search for.</li>
+      <li>The features are a list, so they're quick to read on a phone.</li>
+      <li>The photo has a description for search engines and screen readers.</li>
+    </ul>
   </div>
-  <h3>What changed</h3>
-  <ul>
-    <li>The title says what the product is, in words shoppers search for.</li>
-    <li>The features are a list, so they're quick to read on a phone.</li>
-    <li>The photo has a description for search engines and screen readers.</li>
-  </ul>
 </dialog>
 
-<dialog class="case" id="case-orders" aria-labelledby="h-orders">
-  <div class="case-head"><p class="badge">Sample project</p><button class="close" type="button" data-close>Close</button></div>
-  <h2 id="h-orders">Purchase order tracker</h2>
-  <p>A made-up desk lamp store. In this sample, today is March 10, and one delivery is four days late.</p>
-  <div class="seg" role="group" aria-label="Filter orders">
-    <button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="late" aria-pressed="false">Follow up</button><button type="button" data-filter="way" aria-pressed="false">On the way</button><button type="button" data-filter="done" aria-pressed="false">Received</button>
+<dialog class="win" id="case-orders" aria-labelledby="h-orders">
+  <div class="win-bar"><button class="close" type="button" data-close><span class="c-phone" aria-hidden="true">‹ </span><span class="c-phone">Back</span><span class="c-desk">Close</span></button><p class="win-title" aria-hidden="true">Order tracker</p></div>
+  <div class="win-body">
+    <p class="badge">Sample project</p>
+    <h2 id="h-orders">Purchase order tracker</h2>
+    <p>A made-up desk lamp store, to show how I handle the work. Not client work. Every order in one table, the late one flagged, and the follow-up email to the vendor. In this sample, today is March 10, and one delivery is four days late.</p>
+    <div class="seg" role="group" aria-label="Filter orders">
+      <button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="late" aria-pressed="false">Follow up</button><button type="button" data-filter="way" aria-pressed="false">On the way</button><button type="button" data-filter="done" aria-pressed="false">Received</button>
+    </div>
+    <table>
+      <caption class="sr">Purchase orders for the sample store</caption>
+      <thead><tr><th scope="col">Order</th><th scope="col">Item</th><th scope="col">Vendor</th><th scope="col">Qty</th><th scope="col">Status</th><th scope="col">Expected</th></tr></thead>
+      <tbody id="orders">
+        <tr data-s="late"><td data-l="Order">PO-103</td><td data-l="Item">Folding desk lamp</td><td data-l="Vendor">Vendor C</td><td data-l="Qty">60</td><td data-l="Status"><span class="tag late">Follow up</span></td><td data-l="Expected">Mar 6</td></tr>
+        <tr data-s="way"><td data-l="Order">PO-102</td><td data-l="Item">Arc desk lamp</td><td data-l="Vendor">Vendor B</td><td data-l="Qty">25</td><td data-l="Status"><span class="tag way">On the way</span></td><td data-l="Expected">Mar 14</td></tr>
+        <tr data-s="way"><td data-l="Order">PO-104</td><td data-l="Item">Warm LED bulbs</td><td data-l="Vendor">Vendor A</td><td data-l="Qty">120</td><td data-l="Status"><span class="tag way">On the way</span></td><td data-l="Expected">Mar 17</td></tr>
+        <tr data-s="done"><td data-l="Order">PO-101</td><td data-l="Item">Clip-on lamp</td><td data-l="Vendor">Vendor A</td><td data-l="Qty">40</td><td data-l="Status"><span class="tag done">Received</span></td><td data-l="Expected">Mar 3</td></tr>
+      </tbody>
+    </table>
+    <h3>The follow-up email for PO-103</h3>
+    <blockquote>
+      <p><b>Subject: PO-103, new delivery date?</b></p>
+      <p>Hi,</p>
+      <p>PO-103 (60 folding desk lamps) was due on March 6 and hasn't arrived. Has it shipped? If so, please send the tracking number. If not, what is the new date?</p>
+      <p>Thank you,<br>Israel</p>
+    </blockquote>
   </div>
-  <table>
-    <caption class="sr">Purchase orders for the sample store</caption>
-    <thead><tr><th scope="col">Order</th><th scope="col">Item</th><th scope="col">Vendor</th><th scope="col">Qty</th><th scope="col">Status</th><th scope="col">Expected</th></tr></thead>
-    <tbody id="orders">
-      <tr data-s="late"><td data-l="Order">PO-103</td><td data-l="Item">Folding desk lamp</td><td data-l="Vendor">Vendor C</td><td data-l="Qty">60</td><td data-l="Status"><span class="tag late">Follow up</span></td><td data-l="Expected">Mar 6</td></tr>
-      <tr data-s="way"><td data-l="Order">PO-102</td><td data-l="Item">Arc desk lamp</td><td data-l="Vendor">Vendor B</td><td data-l="Qty">25</td><td data-l="Status"><span class="tag way">On the way</span></td><td data-l="Expected">Mar 14</td></tr>
-      <tr data-s="way"><td data-l="Order">PO-104</td><td data-l="Item">Warm LED bulbs</td><td data-l="Vendor">Vendor A</td><td data-l="Qty">120</td><td data-l="Status"><span class="tag way">On the way</span></td><td data-l="Expected">Mar 17</td></tr>
-      <tr data-s="done"><td data-l="Order">PO-101</td><td data-l="Item">Clip-on lamp</td><td data-l="Vendor">Vendor A</td><td data-l="Qty">40</td><td data-l="Status"><span class="tag done">Received</span></td><td data-l="Expected">Mar 3</td></tr>
-    </tbody>
-  </table>
-  <h3>The follow-up email for PO-103</h3>
-  <blockquote>
-    <p><b>Subject: PO-103, new delivery date?</b></p>
-    <p>Hi,</p>
-    <p>PO-103 (60 folding desk lamps) was due on March 6 and hasn't arrived. Has it shipped? If so, please send the tracking number. If not, what is the new date?</p>
-    <p>Thank you,<br>Israel</p>
-  </blockquote>
 </dialog>
 
-<dialog class="case" id="case-support" aria-labelledby="h-support">
-  <div class="case-head"><p class="badge">Sample project</p><button class="close" type="button" data-close>Close</button></div>
-  <h2 id="h-support">Support reply flow</h2>
-  <p>A made-up desk lamp store. When I don't know the answer, I ask someone who does.</p>
-  <ol class="flow">
-    <li><h4>The customer asks</h4><p class="bubble in">Hi! Can I plug the folding lamp into my laptop, or does it need a wall charger?</p></li>
-    <li><h4>I check with the team</h4><p class="bubble team">Customer question on the folding desk lamp: is a laptop USB port enough, or does it need a wall charger?</p><p class="bubble reply">A laptop port is fine. The brightest level needs a wall charger.</p></li>
-    <li><h4>The customer gets a clear reply</h4><p class="bubble out">Hi! Yes, you can plug it into your laptop. For the brightest level, please use a wall charger. Let me know if you have any other questions.</p></li>
-  </ol>
+<dialog class="win" id="case-support" aria-labelledby="h-support">
+  <div class="win-bar"><button class="close" type="button" data-close><span class="c-phone" aria-hidden="true">‹ </span><span class="c-phone">Back</span><span class="c-desk">Close</span></button><p class="win-title" aria-hidden="true">Support replies</p></div>
+  <div class="win-body">
+    <p class="badge">Sample project</p>
+    <h2 id="h-support">Support reply flow</h2>
+    <p>A made-up desk lamp store, to show how I handle the work. Not client work. From a customer question, to a check with the team, to a clear answer. When I don't know the answer, I ask someone who does.</p>
+    <ol class="flow">
+      <li><h4>The customer asks</h4><p class="bubble in">Hi! Can I plug the folding lamp into my laptop, or does it need a wall charger?</p></li>
+      <li><h4>I check with the team</h4><p class="bubble team">Customer question on the folding desk lamp: is a laptop USB port enough, or does it need a wall charger?</p><p class="bubble reply">A laptop port is fine. The brightest level needs a wall charger.</p></li>
+      <li><h4>The customer gets a clear reply</h4><p class="bubble out">Hi! Yes, you can plug it into your laptop. For the brightest level, please use a wall charger. Let me know if you have any other questions.</p></li>
+    </ol>
+  </div>
 </dialog>
 
 <script src="script.js"></script>
