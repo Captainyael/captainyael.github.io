@@ -90,6 +90,17 @@
     const yaw = t * 0.12 + uy + mx * 0.5, pitch = -0.32 + up + my * 0.3;
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
 
+    // Breathing (Chong, 2026-12-16: "parang puso na humihinga slowly, parang nag-expand").
+    // One slow breath every 5 s: the whole orb swells about 8% and glows brighter, then settles back.
+    const br = 0.5 - 0.5 * Math.cos(t * TAU / 5), breath = br * br * (3 - 2 * br);
+    const sc = 1 + (small ? 0.04 : 0.08) * breath;   // phone: less swell, so the rings stay clear of the HUD labels
+    cx.save(); cx.translate(X, Y); cx.scale(sc, sc); cx.translate(-X, -Y);
+    cx.globalAlpha = 0.55 + 0.45 * breath;
+    const swell = cx.createRadialGradient(X, Y, R * 0.2, X, Y, R * 1.45);
+    swell.addColorStop(0, 'rgba(34,211,238,.16)'); swell.addColorStop(0.6, 'rgba(34,211,238,.05)'); swell.addColorStop(1, 'rgba(34,211,238,0)');
+    cx.fillStyle = swell; cx.beginPath(); cx.arc(X, Y, R * 1.45, 0, TAU); cx.fill();
+    cx.globalAlpha = 1;
+
     // Faint outer halo on the dark background
     const halo = cx.createRadialGradient(X, Y, R * 0.4, X, Y, R * 1.7);
     halo.addColorStop(0, 'rgba(34,211,238,.13)'); halo.addColorStop(0.55, 'rgba(56,130,246,.05)'); halo.addColorStop(1, 'rgba(56,130,246,0)');
@@ -143,7 +154,7 @@
       cx.quadraticCurveTo(X + Math.cos(a + bend) * L * 0.55, Y + Math.sin(a + bend) * L * 0.55, X + Math.cos(a) * L, Y + Math.sin(a) * L);
     }
     cx.stroke();
-    const pulse = 1 + 0.08 * Math.sin(t * 1.7), cs = R * (small ? 1.4 : 1.7) * pulse, hs = R * 0.5 * pulse;
+    const pulse = 0.94 + 0.16 * breath, cs = R * (small ? 1.4 : 1.7) * pulse, hs = R * 0.5 * pulse;
     cx.drawImage(core, X - cs / 2, Y - cs / 2, cs, cs);
     cx.drawImage(core, X - hs / 2, Y - hs / 2, hs, hs);
 
@@ -174,6 +185,7 @@
       }
       cx.globalAlpha = 1;
     }
+    cx.restore();
     cx.globalCompositeOperation = 'source-over';
   }
 
