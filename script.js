@@ -30,6 +30,18 @@
   if (calm) root.classList.add('ready');
   else requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ready')));
 
+  /* Orbs: pause while the tab is hidden; on a laptop, drift a little toward the pointer */
+  const wall = $('.wall'), orbs = $('.orbs');
+  document.addEventListener('visibilitychange', () => wall && wall.classList.toggle('paused', document.hidden));
+  if (orbs && matchMedia('(hover: hover)').matches && !calm) {
+    let oraf = 0, ox = 0, oy = 0;
+    document.addEventListener('pointermove', (e) => {
+      ox = e.clientX / innerWidth - 0.5; oy = e.clientY / innerHeight - 0.5;
+      if (oraf) return;
+      oraf = requestAnimationFrame(() => { oraf = 0; orbs.style.transform = `translate3d(${(ox * -28).toFixed(1)}px, ${(oy * -20).toFixed(1)}px, 0)`; });
+    }, { passive: true });
+  }
+
   /* Soft light that follows the pointer on glass cards */
   if (matchMedia('(hover: hover)').matches && !calm) {
     let raf = 0, ev = null;

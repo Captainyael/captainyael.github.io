@@ -2,7 +2,7 @@
 :root {
   --base: #0a1022;
   --tx: #f3f5fb;          /* main text */
-  --mut: #c3cadb;         /* second text, 9:1 on the cards */
+  --mut: #d3d9e7;         /* second text; stays 4.5:1+ over the brightest orb behind a card */
   --acc: #9cbcff;         /* links and small accents */
   --line: rgba(255, 255, 255, .13);
   --glass: linear-gradient(155deg, rgba(255, 255, 255, .115), rgba(255, 255, 255, .045));
@@ -28,19 +28,37 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 
 /* ---------- Wallpaper: deep night blue with slow light, our own ---------- */
 .wall { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(120% 90% at 50% 110%, #16123a 0%, transparent 60%), linear-gradient(165deg, #0d1733 0%, #0a1022 50%, #0b0f20 100%); }
+/* Orbs (Chong, 2026-12-16: "orb na animation background ... mas malupit"): indigo, violet, a touch of cyan.
+   Glowing spheres: a bright core that fades out (radial gradients, no blur filter). They travel
+   15-25% of the screen on 12-20 s loops, transform only. script.js adds a small pointer parallax on
+   .orbs and pauses the drift while the tab is hidden. Reduced motion: static. */
+.orbs { position: absolute; inset: 0; transition: transform 1.2s var(--ease); will-change: transform; }
 .orb { position: absolute; border-radius: 50%; will-change: transform; }
-.o1 { width: 75vmax; height: 75vmax; left: -22vmax; top: -30vmax; background: radial-gradient(closest-side, rgba(84, 104, 255, .42), rgba(84, 104, 255, 0)); animation: drift1 32s var(--ease) infinite alternate; }
-.o2 { width: 60vmax; height: 60vmax; right: -20vmax; top: 10vh; background: radial-gradient(closest-side, rgba(20, 184, 166, .26), rgba(20, 184, 166, 0)); animation: drift2 38s var(--ease) infinite alternate; }
-.o3 { width: 55vmax; height: 55vmax; left: 25vw; bottom: -38vmax; background: radial-gradient(closest-side, rgba(245, 158, 11, .17), rgba(245, 158, 11, 0)); animation: drift3 44s var(--ease) infinite alternate; }
-@keyframes drift1 { to { transform: translate(6vw, 5vh) scale(1.08); } }
-@keyframes drift2 { to { transform: translate(-7vw, -6vh) scale(1.1); } }
-@keyframes drift3 { to { transform: translate(-5vw, -4vh) scale(1.06); } }
+.o1 { width: 36vmax; height: 36vmax; left: -4vmax; top: -2vh;
+  background: radial-gradient(circle at 42% 40%, rgba(165, 180, 252, .9) 0%, rgba(99, 102, 241, .78) 20%, rgba(79, 70, 229, .4) 42%, rgba(67, 56, 202, .12) 58%, rgba(67, 56, 202, 0) 70%);
+  animation: drift1 16s ease-in-out infinite alternate; }
+.o2 { width: 32vmax; height: 32vmax; right: -2vmax; top: 34vh;
+  background: radial-gradient(circle at 42% 40%, rgba(216, 180, 254, .88) 0%, rgba(139, 92, 246, .78) 20%, rgba(124, 58, 237, .4) 42%, rgba(109, 40, 217, .12) 58%, rgba(109, 40, 217, 0) 70%);
+  animation: drift2 19s ease-in-out infinite alternate; }
+.o3 { width: 28vmax; height: 28vmax; left: 34vw; bottom: -6vh;
+  background: radial-gradient(circle at 42% 40%, rgba(165, 243, 252, .6) 0%, rgba(34, 211, 238, .45) 20%, rgba(8, 145, 178, .3) 42%, rgba(14, 116, 144, .08) 58%, rgba(14, 116, 144, 0) 70%);
+  animation: drift3 14s ease-in-out infinite alternate; }
+.o4 { width: 22vmax; height: 22vmax; left: 52vw; top: 2vh; display: none;
+  background: radial-gradient(circle at 42% 40%, rgba(196, 181, 253, .85) 0%, rgba(124, 58, 237, .7) 22%, rgba(91, 33, 182, .3) 44%, rgba(91, 33, 182, 0) 68%);
+  animation: drift4 12s ease-in-out infinite alternate; }
+@keyframes drift1 { 50% { transform: translate(24vw, 26vh) scale(1.12); } 100% { transform: translate(10vw, 46vh) scale(.92); } }
+@keyframes drift2 { 50% { transform: translate(-25vw, -22vh) scale(1.1); } 100% { transform: translate(-12vw, 20vh) scale(.94); } }
+@keyframes drift3 { 50% { transform: translate(22vw, -30vh) scale(1.15); } 100% { transform: translate(-18vw, -14vh) scale(.95); } }
+@keyframes drift4 { 50% { transform: translate(-28vw, 34vh) scale(1.18); } 100% { transform: translate(12vw, 50vh) scale(.9); } }
+@media (min-width: 900px) { .o4 { display: block; } }
+@media (max-width: 899px) { .orb { opacity: .46; } }
+.wall.paused .orb { animation-play-state: paused; }
 .grain { position: absolute; inset: 0; opacity: .06; background-size: 180px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
 /* ---------- Menu bar ---------- */
 .bar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 1.5rem; min-height: 52px; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); background: rgba(8, 12, 28, .72); border-bottom: 1px solid rgba(255, 255, 255, .07); font-size: 1rem; }
 .bar-me { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; font-weight: 650; text-decoration: none; }
-.bar-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; font-size: .72rem; font-weight: 700; letter-spacing: .02em; background: linear-gradient(140deg, #6d7bff, #22d3ee); }
+.bar-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; font-size: .72rem; font-weight: 700; letter-spacing: .02em; }
 .bar-nav { display: none; gap: .2rem; }
 .bar-nav a, .bar-nav button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .8rem; border: 0; border-radius: 10px; background: none; text-decoration: none; color: var(--mut); cursor: pointer; transition: color .2s, background .2s; }
 .bar-nav a:hover, .bar-nav button:hover { color: var(--tx); background: rgba(255, 255, 255, .07); }
@@ -49,14 +67,18 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 
 /* ---------- Desk and cards ---------- */
 .desk { display: flex; flex-direction: column; gap: 14px; padding: 16px 16px calc(112px + env(safe-area-inset-bottom)); }
-.glass { position: relative; isolation: isolate; background: var(--glass); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), 0 24px 60px -30px rgba(0, 0, 0, .75); }
+.glass { position: relative; isolation: isolate; background: var(--glass), rgba(10, 14, 34, .62); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), 0 24px 60px -30px rgba(0, 0, 0, .75); }
 .glass::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: radial-gradient(460px circle at var(--mx, 50%) var(--my, -20%), rgba(255, 255, 255, .085), transparent 45%); opacity: 0; transition: opacity .35s; }
 @media (hover: hover) { .glass:hover::before { opacity: 1; } }
 .glass h2 { font-size: 1.3rem; font-weight: 650; }
+/* Laptop: frosted cards, so the orbs glow softly through them. Phones keep see-through color (lighter). */
+@media (min-width: 900px) and (hover: hover) {
+  .glass { -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); }
+}
 
 /* Profile */
 .me { display: flex; align-items: center; gap: 16px; margin-bottom: 1rem; }
-.avatar { flex: none; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 20px; font-size: 1.55rem; font-weight: 700; letter-spacing: -.01em; background: radial-gradient(120% 120% at 20% 10%, rgba(255, 255, 255, .35), transparent 45%), linear-gradient(140deg, #6d7bff 0%, #4f46e5 45%, #0ea5b7 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 12px 30px -12px rgba(79, 70, 229, .8); }
+.avatar { flex: none; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 20px; font-size: 1.55rem; font-weight: 700; letter-spacing: -.01em; }
 h1 { font-size: clamp(2.05rem, 7.5vw, 2.6rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.02; margin: 0 0 .3rem; }
 .role { margin: 0; font-size: 1.06rem; font-weight: 550; color: #c9d8ff; line-height: 1.35; }
 .lead { color: var(--mut); font-size: 1.0625rem; margin-bottom: 1.25rem; }
@@ -74,25 +96,28 @@ h1 { font-size: clamp(2.05rem, 7.5vw, 2.6rem); font-weight: 700; letter-spacing:
 .link-btn:hover { color: #fff; }
 
 /* App icons */
-.tile { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 17px; color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), inset 0 -10px 20px rgba(0, 0, 0, .12), 0 10px 22px -10px rgba(0, 0, 0, .7); }
+/* Icon tiles: colorless glossy glass (Chong, 2026-12-16: "glossy lang ... Ayoko nung may kulay") */
+.tile, .avatar, .bar-mark {
+  color: #fff;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .26) 0%, rgba(255, 255, 255, .08) 46%, rgba(255, 255, 255, .03) 54%, rgba(255, 255, 255, .1) 100%),
+    rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -1px 0 rgba(255, 255, 255, .08), 0 10px 22px -12px rgba(0, 0, 0, .75);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+}
+.tile { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 17px; }
+.tile svg { filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .35)); }
 .tile svg { width: 28px; height: 28px; stroke-width: 1.8; }
 .tile.sm { width: 42px; height: 42px; border-radius: 12px; }
 .tile.sm svg { width: 22px; height: 22px; }
-.t-about { background: linear-gradient(150deg, #8b93ff, #4338ca); }
-.t-work { background: linear-gradient(150deg, #a4b0c4, #475569); }
-.t-exp { background: linear-gradient(150deg, #fbbf24, #b45309); }
-.t-mail { background: linear-gradient(150deg, #5ccdfa, #0369a1); }
-.t-r1 { background: linear-gradient(150deg, #b9a2fd, #6d28d9); }
-.t-bot { background: linear-gradient(150deg, #4ade9f, #047857); }
-.t-tag { background: linear-gradient(150deg, #fb8a9b, #be123c); }
-.t-box { background: linear-gradient(150deg, #fcc44a, #c2410c); }
-.t-reply { background: linear-gradient(150deg, #38dbf2, #0e7490); }
 
 .apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 4px 0; }
 .app { display: flex; flex-direction: column; align-items: center; gap: 7px; min-height: 44px; padding: 6px 0; border: 0; background: none; text-decoration: none; cursor: pointer; border-radius: 16px; }
 .app .tile { transition: transform .25s var(--ease); }
 .app:active .tile { transform: scale(.94); }
-.app-name { font-size: 1rem; font-weight: 550; text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
+.app-name { font-size: 1rem; font-weight: 550; text-shadow: 0 1px 2px rgba(0, 0, 0, .7), 0 0 10px rgba(0, 0, 0, .55); }
 
 /* What I do */
 .do { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
