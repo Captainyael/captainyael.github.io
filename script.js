@@ -54,7 +54,7 @@
     const w = $('#work');
     w.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' });
     w.classList.remove('flash'); void w.offsetWidth; w.classList.add('flash');
-    $('.irida-links .btn', w).focus({ preventScroll: true });
+    $('.feat-links .btn', w).focus({ preventScroll: true });
   }));
 
   /* Windows: open from where you clicked, close with a short fade */
