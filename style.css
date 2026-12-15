@@ -109,6 +109,17 @@ h1 { font-size: clamp(2.05rem, 7.5vw, 2.6rem); font-weight: 700; letter-spacing:
 }
 .tile { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 17px; }
 .tile svg { filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .35)); }
+/* Glyph colors (Chong, 2026-12-16: "Yung icon may color ... background niya glassy lang").
+   Tiles stay clear glass; only the line icon is colored, the same color for the same app everywhere. */
+:is(.tile, .do-ico).t-about { color: #5eead4; }  /* teal */
+:is(.tile, .do-ico).t-work  { color: #c4b5fd; }  /* violet (also "Websites" in What I do) */
+:is(.tile, .do-ico).t-exp   { color: #fcd34d; }  /* amber */
+:is(.tile, .do-ico).t-mail  { color: #fda4af; }  /* rose */
+:is(.tile, .do-ico).t-r1    { color: #7dd3fc; }  /* sky (also "Online store support") */
+:is(.tile, .do-ico).t-bot   { color: #86efac; }  /* green */
+:is(.tile, .do-ico).t-tag   { color: #f9a8d4; }  /* pink */
+:is(.tile, .do-ico).t-box   { color: #fdba74; }  /* orange */
+:is(.tile, .do-ico).t-reply { color: #67e8f9; }  /* cyan */
 .tile svg { width: 28px; height: 28px; stroke-width: 1.8; }
 .tile.sm { width: 42px; height: 42px; border-radius: 12px; }
 .tile.sm svg { width: 22px; height: 22px; }
