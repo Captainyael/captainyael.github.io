@@ -57,7 +57,11 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
    Until orb.js runs (or if canvas fails), a static CSS glow stands in. */
 .hero { position: relative; isolation: isolate; display: grid; }
 .hud { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-.hero-orb { position: relative; height: 300px; }
+.hero-orb { position: relative; height: 300px; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.hero-orb.grabbing { cursor: grabbing; }
+.hud-hint { left: 2px; bottom: 4px; transition: opacity .6s; }
+.dragged .hud-hint { opacity: 0; }
+@media (max-width: 899px) { .hud-hint { bottom: auto; top: 4px; left: auto; right: 2px; } .hud-hint::before { display: none; } }
 .hero-orb::before { content: ""; position: absolute; left: 50%; top: 50%; width: 260px; height: 260px; transform: translate(-50%, -50%); border-radius: 50%;
   background: radial-gradient(circle, rgba(165, 243, 252, .4) 0%, rgba(34, 211, 238, .18) 26%, rgba(14, 116, 144, .07) 50%, rgba(14, 116, 144, 0) 70%); }
 .hud-on .hero-orb::before { display: none; }
@@ -107,6 +111,10 @@ h1 { font-size: clamp(2.05rem, 7.5vw, 2.6rem); font-weight: 700; letter-spacing:
 :is(.tile, .do-ico).t-tag   { color: #f9a8d4; }  /* pink */
 :is(.tile, .do-ico).t-box   { color: #fdba74; }  /* orange */
 :is(.tile, .do-ico).t-reply { color: #67e8f9; }  /* cyan */
+:is(.tile, .do-ico).t-meta  { color: #a5b4fc; }  /* Meta blue-violet (Facebook & Instagram ads) */
+:is(.tile, .do-ico).t-gads  { color: #60a5fa; }  /* Google blue (Google Ads) */
+:is(.tile, .do-ico).t-seo   { color: #6ee7b7; }  /* emerald (SEO; chatbot keeps the lighter green) */
+:is(.tile, .do-ico).t-maps  { color: #fca5a5; }  /* map-pin red (Google Maps & Business Profile) */
 .tile svg { width: 28px; height: 28px; stroke-width: 1.8; }
 .tile.sm { width: 42px; height: 42px; border-radius: 12px; }
 .tile.sm svg { width: 22px; height: 22px; }
@@ -124,6 +132,16 @@ h1 { font-size: clamp(2.05rem, 7.5vw, 2.6rem); font-weight: 700; letter-spacing:
 .do-ico svg { width: 22px; height: 22px; }
 .do h3 { font-size: 1.0625rem; font-weight: 650; margin: 1px 0 .15rem; letter-spacing: -.01em; }
 .do p { margin: 0; color: var(--mut); font-size: 1rem; line-height: 1.45; }
+/* Phone: the four marketing services sit as a compact 2 x 2 list (icon + name) so the card stays short */
+@media (max-width: 559px) {
+  .do { grid-template-columns: 1fr 1fr; gap: 14px 10px; }
+  .do li { grid-column: 1 / -1; }
+  .do li.do-more { grid-column: auto; grid-template-columns: 38px 1fr; gap: 10px; align-items: center; }
+  .do-more .do-ico { width: 38px; height: 38px; border-radius: 11px; }
+  .do-more .do-ico svg { width: 19px; height: 19px; }
+  .do-more h3 { margin: 0; font-size: .9375rem; line-height: 1.25; }
+  .do-more p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 
 /* Now */
 .now { display: flex; flex-direction: column; }

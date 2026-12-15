@@ -18,6 +18,8 @@
   let shell = [], pairs = [], dust = [];
   let t = 2, last = 0, raf = 0, onScreen = true, skip = false;
   let tx = 0, ty = 0, mx = 0, my = 0;
+  // Drag to rotate (Chong: "pag dinrag ko, umiikot siya"): user yaw/pitch, plus spin velocity for inertia
+  let uy = 0, up = 0, vy = 0, vp = 0, dragging = false, lx = 0, ly = 0;
 
   // Pre-rendered glow sprites (cheaper than shadowBlur)
   const sprite = (r, stops) => {
@@ -85,7 +87,7 @@
     cx.globalAlpha = 1;
     mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
     const X = ox - mx * 26, Y = oy - my * 18;
-    const yaw = t * 0.12 + mx * 0.5, pitch = -0.32 + my * 0.3;
+    const yaw = t * 0.12 + uy + mx * 0.5, pitch = -0.32 + up + my * 0.3;
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
 
     // Faint outer halo on the dark background
@@ -181,6 +183,13 @@
     if (document.hidden || !onScreen) { state('paused'); return; }
     const dt = last ? Math.min(now - last, 50) : 16; last = now;
     t += dt / 1000;
+    if (!dragging) {                    // inertia: the spin coasts, then fades into the normal auto-rotation
+      const n = dt / 16.7;
+      uy += vy * n; up = Math.max(-1.1, Math.min(1.1, up + vp * n));
+      const f = Math.pow(0.94, n); vy *= f; vp *= f;
+      up *= Math.pow(0.99, n);           // tilt drifts gently back to level
+    }
+    cv.dataset.drag = uy.toFixed(2);
     skip = small && !skip;              // ~30 fps on phones
     if (!skip) draw();
     state('running');
@@ -188,6 +197,28 @@
   }
   const play = () => { if (calm || raf || document.hidden || !onScreen) return; last = 0; raf = requestAnimationFrame(frame); };
   const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; state(calm ? 'still' : 'paused'); };
+
+  // Drag on the orb area. touch-action: pan-y (CSS) keeps vertical swipes scrolling the page on phones.
+  const area = cv.parentElement.querySelector('.hero-orb');
+  if (area) {
+    const K = 0.009, cap = (v) => Math.max(-0.09, Math.min(0.09, v));
+    area.addEventListener('pointerdown', (e) => {
+      if (e.button > 0) return;
+      dragging = true; lx = e.clientX; ly = e.clientY; vy = vp = 0;
+      try { area.setPointerCapture(e.pointerId); } catch (_) {}
+      area.classList.add('grabbing'); cv.parentElement.classList.add('dragged');
+    });
+    area.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
+      uy += dx * K; up = Math.max(-1.1, Math.min(1.1, up - dy * K));
+      vy = cap(dx * K); vp = cap(-dy * K);
+      cv.dataset.drag = uy.toFixed(2);
+      if (!raf) draw();                 // reduced motion (or paused): redraw by hand
+    });
+    const end = () => { if (!dragging) return; dragging = false; area.classList.remove('grabbing'); if (calm) vy = vp = 0; };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => area.addEventListener(n, end));
+  }
 
   build(); draw();
   document.documentElement.classList.add('hud-on');
