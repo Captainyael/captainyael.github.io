@@ -32,7 +32,7 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 
 /* ---------- Menu bar ---------- */
 .bar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 1.5rem; min-height: 52px; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); background: rgba(8, 12, 28, .94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 255, 255, .08); font-size: 1rem; }
-/* Solid enough that page text scrolling under it doesn't show through (Chong, 2026-12-16: "ayusin mo na yung header sa phone") */
+/* Solid enough that page text scrolling under it doesn't show through (Yael, 2026-12-16: "ayusin mo na yung header sa phone") */
 .bar-me { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; font-weight: 650; text-decoration: none; }
 .bar-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; font-size: .72rem; font-weight: 700; letter-spacing: .02em; }
 .bar-nav { display: none; gap: .2rem; }
@@ -52,7 +52,7 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
   .glass { background: var(--glass), rgba(10, 14, 34, .7); -webkit-backdrop-filter: blur(5px) saturate(140%); backdrop-filter: blur(5px) saturate(140%); }
 }
 
-/* Hero: the HUD orb in open space (Chong, 2026-12-16: "parang kay Jarvis"; HQ layout B).
+/* Hero: the HUD orb in open space (Yael, 2026-12-16: "parang kay Jarvis"; HQ layout B).
    orb.js draws on .hud and centers the orb on .hero-orb. Phone: orb on top, name under it.
    Laptop: name and buttons on the left, orb on the right, never over the bright core.
    Until orb.js runs (or if canvas fails), a static CSS glow stands in. */
@@ -88,7 +88,7 @@ h1 { font-size: clamp(2.05rem, 7.5vw, 2.6rem); font-weight: 700; letter-spacing:
 .link-btn:hover { color: #fff; }
 
 /* App icons */
-/* Icon tiles: colorless glossy glass (Chong, 2026-12-16: "glossy lang ... Ayoko nung may kulay") */
+/* Icon tiles: colorless glossy glass (Yael, 2026-12-16: "glossy lang ... Ayoko nung may kulay") */
 .tile, .avatar, .bar-mark, .do-ico {
   color: #fff;
   background:
@@ -101,7 +101,7 @@ h1 { font-size: clamp(2.05rem, 7.5vw, 2.6rem); font-weight: 700; letter-spacing:
 }
 .tile { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 17px; }
 .tile svg, .do-ico svg { filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .35)); }
-/* Glyph colors (Chong, 2026-12-16: "Yung icon may color ... background niya glassy lang").
+/* Glyph colors (Yael, 2026-12-16: "Yung icon may color ... background niya glassy lang").
    Tiles stay clear glass; only the line icon is colored, the same color for the same app everywhere. */
 :is(.tile, .do-ico).t-about { color: #5eead4; }  /* teal */
 :is(.tile, .do-ico).t-work  { color: #c4b5fd; }  /* violet (also "Websites" in What I do) */
@@ -129,11 +129,11 @@ h1 { font-size: clamp(2.05rem, 7.5vw, 2.6rem); font-weight: 700; letter-spacing:
 /* What I do */
 .do { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
 .do li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
-.do-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; }  /* glossy glass comes from the shared tile rule above (Chong: "Hindi ito glossy") */
+.do-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; }  /* glossy glass comes from the shared tile rule above (Yael: "Hindi ito glossy") */
 .do-ico svg { width: 22px; height: 22px; }
 .do h3 { font-size: 1.0625rem; font-weight: 650; margin: 1px 0 .15rem; letter-spacing: -.01em; }
 .do p { margin: 0; color: var(--mut); font-size: 1rem; line-height: 1.45; }
-/* Phone: all seven services in one straight list, same as laptop (Chong, 2026-12-16: "Dapat straight sila") */
+/* Phone: all seven services in one straight list, same as laptop (Yael, 2026-12-16: "Dapat straight sila") */
 
 /* Now */
 .now { display: flex; flex-direction: column; }

@@ -1,4 +1,4 @@
-/* HUD orb background (Chong, 2026-12-16: "dapat ganito, yung parang kay Jarvis").
+/* HUD orb background (Yael, 2026-12-16: "dapat ganito, yung parang kay Jarvis").
    Our own code: plain Canvas 2D, no library, no outside requests.
    Parts: a glowing core inside a glass sphere, 3 tilted rings with glowing nodes,
    a plexus shell (dots + proximity lines), 2 HUD arc rings and faint star dust.
@@ -18,7 +18,7 @@
   let shell = [], pairs = [], dust = [];
   let t = 2, last = 0, raf = 0, onScreen = true, skip = false;
   let tx = 0, ty = 0, mx = 0, my = 0;
-  // Drag to rotate (Chong: "pag dinrag ko, umiikot siya"): user yaw/pitch, plus spin velocity for inertia
+  // Drag to rotate (Yael: "pag dinrag ko, umiikot siya"): user yaw/pitch, plus spin velocity for inertia
   let uy = 0, up = 0, vy = 0, vp = 0, dragging = false, lx = 0, ly = 0;
 
   // Pre-rendered glow sprites (cheaper than shadowBlur)
@@ -90,7 +90,7 @@
     const yaw = t * 0.12 + uy + mx * 0.5, pitch = -0.32 + up + my * 0.3;
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
 
-    // Breathing (Chong, 2026-12-16: "parang puso na humihinga slowly, parang nag-expand").
+    // Breathing (Yael, 2026-12-16: "parang puso na humihinga slowly, parang nag-expand").
     // One slow breath every 5 s: the whole orb swells about 8% and glows brighter, then settles back.
     const br = 0.5 - 0.5 * Math.cos(t * TAU / 5), breath = br * br * (3 - 2 * br);
     const sc = 1 + (small ? 0.04 : 0.08) * breath;   // phone: less swell, so the rings stay clear of the HUD labels
